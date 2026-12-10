@@ -24,10 +24,9 @@ data.sort(reverse=True)
 first = data[0]
 second = data[1]
 
-result = 0
-
 # sol1
 def solution(n, m, k):
+    result = 0
     while True:
         for i in range(k):
             if m == 0:
@@ -39,8 +38,13 @@ def solution(n, m, k):
         result += second
         m -= 1
 
+    return result
+
 # sol2
 def solution2(n, m, k):
+    cnt = m // (k+1)
     result = m%(k+1) * first + first*cnt*k + second*cnt
+    
+    return result
 
 print(solution(n,m,k), solution2(n,m,k))
