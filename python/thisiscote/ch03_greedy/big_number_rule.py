@@ -26,15 +26,21 @@ second = data[1]
 
 result = 0
 
-while True:
-    for i in range(k):
+# sol1
+def solution(n, m, k):
+    while True:
+        for i in range(k):
+            if m == 0:
+                break
+            result += first
+            m -= 1
         if m == 0:
             break
-        result += first
+        result += second
         m -= 1
-    if m == 0:
-        break
-    result += second
-    m -= 1
 
-print(result)
+# sol2
+def solution2(n, m, k):
+    result = m%(k+1) * first + first*cnt*k + second*cnt
+
+print(solution(n,m,k), solution2(n,m,k))
