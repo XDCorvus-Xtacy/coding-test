@@ -23,6 +23,24 @@
 '''
 def solution(k, score):
     answer = []
+    hall = []
+    hall_cnt = 0
+    worst = 2000
+
+    for i in score:
+        if hall_cnt < k:
+            if i <= worst:
+                worst = i
+            answer.append(worst)
+            hall.append(i)
+            hall_cnt += 1
+        else:
+            if min(hall) <= i:
+                hall.remove(min(hall))
+                hall.append(i)
+            worst = min(hall)
+            answer.append(worst)
+        
     return answer
 
 
@@ -30,3 +48,14 @@ print(solution(3, [10, 100, 20, 150, 1, 100, 200]))
 # 기대값: [10, 10, 10, 20, 20, 100, 100]
 print(solution(4, [0, 300, 40, 300, 20, 70, 150, 50, 500, 1000]))
 # 기대값: [0, 0, 0, 0, 20, 40, 70, 70, 150, 300]
+print(solution(3, [1500, 1200, 1800, 1100, 2000, 1300, 1700]))
+# 기대값: [1500, 1200, 1200, 1200, 1500, 1500, 1700]
+
+
+'''
+가설
+명예의 전당은 역대 무대 중 k순위 이상을 하는 사람들에게 수여됨.
+명예의 전당이 차기 전까지는 명예의 전당을 계속 채우면서 꼴찌를 답에 담고,
+명예의 전당의 자리가 다 차게 된 경우에는 꼴찌와 다음순번을 비교하면 됨
+어차피 퇴출되는지 안 되는지가 중요하기 때문에 꼴찌랑만 비교하면 된다는 게 나의 생각
+'''
